@@ -55,6 +55,21 @@
     }
   }
 
+  /**
+   * Moving dashes along a flow path. Screen speed grows with the square root of the real velocity,
+   * so slow and fast designs both stay readable. Start times follow the clock: redraws do not jump.
+   */
+  const FLOW_DASH = [7, 19];
+  const flowSpeed = (v) => Math.min(170, Math.max(14, 42 * Math.sqrt(Math.max(0, v))));
+  function flowLine(parent, points, v, width, attrs) {
+    if (!(v > 0)) return null;
+    const dur = (FLOW_DASH[0] + FLOW_DASH[1]) / flowSpeed(v);
+    const n = el('polyline', Object.assign({ points, class: 'flow-dash', 'stroke-width': width, 'stroke-dasharray': FLOW_DASH.join(' ') }, attrs), parent);
+    n.style.animationDuration = dur.toFixed(3) + 's';
+    n.style.animationDelay = (-(performance.now() / 1000) % dur).toFixed(3) + 's';
+    return n;
+  }
+
   function drawTop(container, s, res, map) {
     const avail = container.clientWidth || 760;
     container.textContent = '';
@@ -64,7 +79,7 @@
     const k = Math.min(maxW / Lmm, maxH / Wmm);
     // Side margins fit the translated port labels (e.g. ENTRADA / SALIDA).
     const labelW = Math.max(...['IN', 'OUT'].map((x) => t(x).length)) * 7.5 + 22;
-    const padL = Math.max(44, labelW), padT = 34, padR = Math.max(44, labelW), padB = 44;
+    const padL = Math.max(44, labelW) + 22, padT = 34, padR = Math.max(44, labelW), padB = 44;
     const w = Lmm * k + padL + padR, h = Wmm * k + padT + padB;
     const svg = el('svg', { viewBox: `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`, role: 'img',
       'aria-label': `Top view of ${fmtLen(s.L)} × ${fmtLen(s.W)} plate with ${s.layout} channel layout` }, container);
@@ -154,11 +169,30 @@
       ports.push({ uv: [g.run - m - hw / 2, s.layout === 'parallelZ' ? vEnd : vStart], label: 'OUT', color: hot });
     }
 
+    // Coolant movement, one dash train per channel at that channel's own velocity.
+    let slow = null;
+    if (ok && res.v > 0) {
+      const flow = el('g', { class: 'flow-layer', 'aria-hidden': 'true' }, svg);
+      const P = ([x, y]) => `${(padL + x * 1e3 * k).toFixed(1)},${(padT + y * 1e3 * k).toFixed(1)}`;
+      const fw = Math.min(4, Math.max(0.9, sw * 0.24));
+      Physics2D.channelPaths(s, g).forEach((path, i) => {
+        flowLine(flow, path.pts.map(P).join(' '), res.v * (res.dist ? res.dist.frac[i] : 1), fw);
+      });
+      if (s.layout !== 'serpentine' && res.vHeader > 0) {
+        const [a, b] = ports.map((p) => p.uv), far = span - m - s.header / 2;
+        flowLine(flow, pts([a, [a[0], far]]), res.vHeader, Math.max(fw, 1.6));
+        flowLine(flow, pts([[b[0], b[1] > span / 2 ? m + s.header / 2 : far], b]), res.vHeader, Math.max(fw, 1.6));
+      }
+      slow = res.v * 1e3 * k / flowSpeed(res.v);
+    }
+
     // Port symbols with a label outside the nearest plate edge.
     const x0 = padL, y0 = padT, x1 = padL + Lmm * k, y1 = padT + Wmm * k;
+    let below = false; // a port label under the plate pushes the length dimension down
     for (const pt of ports) {
       const [x, y] = X(pt.uv[0], pt.uv[1]);
       const d = [[x - x0, -1, 0], [x1 - x, 1, 0], [y - y0, 0, -1], [y1 - y, 0, 1]].sort((a, b) => a[0] - b[0])[0];
+      if (d[2] > 0) below = true;
       const ex = d[1] ? (d[1] < 0 ? x0 - 14 : x1 + 14) : x;
       const ey = d[2] ? (d[2] < 0 ? y0 - 14 : y1 + 14) : y;
       el('line', { x1: x, y1: y, x2: ex, y2: ey, stroke: pt.color, 'stroke-width': 2, 'stroke-dasharray': '3 2' }, svg);
@@ -169,17 +203,67 @@
       text(svg, tx, ty, t(pt.label), { class: 'port-label', 'text-anchor': anchor, fill: pt.color });
     }
 
-    dimLine(svg, x0, y1 + 22, x1, y1 + 22, 'L ' + fmtLen(s.L), false);
-    dimLine(svg, x0 - 22, y0, x0 - 22, y1, 'W ' + fmtLen(s.W), true);
+    const yDim = y1 + (below ? 38 : 22), xDim = x0 - padL + 18;
+    if (below) svg.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${(h + 16).toFixed(1)}`);
+    dimLine(svg, x0, yDim, x1, yDim, 'L ' + fmtLen(s.L), false);
+    dimLine(svg, xDim, y0, xDim, y1, 'W ' + fmtLen(s.W), true);
 
     // Heat sources (draggable in the app).
-    const view = { k, padL, padT };
+    const view = { k, padL, padT, slow };
     if (s.heatArea === 'sources') drawSources(svg, s, view, true);
     return view;
   }
 
+  /** Small plate picture (example gallery, layout lesson): channels, headers and heat sources to scale. */
+  let thumbId = 0;
+  function thumb(container, s, opts = {}) {
+    container.textContent = '';
+    const g = opts.geometry || Physics.geometry(s);
+    const boxW = opts.w || 150, boxH = opts.h || 84, pad = 3;
+    const k = Math.min((boxW - 2 * pad) / s.L, (boxH - 2 * pad) / s.W);
+    const ox = (boxW - s.L * k) / 2, oy = (boxH - s.W * k) / 2;
+    const svg = el('svg', { viewBox: `0 0 ${boxW} ${boxH}`, class: 'thumb', 'aria-hidden': 'true' }, container);
+    el('rect', { x: ox, y: oy, width: s.L * k, height: s.W * k, rx: 3, class: 'plate' }, svg);
+    const P = ([x, y]) => `${(ox + x * k).toFixed(1)},${(oy + y * k).toFixed(1)}`;
+    const cold = cssColor('--cold'), hot = cssColor('--hot');
+    const sw = Math.max(0.9, g.a * k);
+    const paths = Physics2D.channelPaths(s, g);
+    if (s.layout === 'serpentine') {
+      for (const { pts } of paths) {
+        const len = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+        const total = len.reduce((a, b) => a + b, 0);
+        let done = 0;
+        len.forEach((l, i) => {
+          const n = Math.max(1, Math.round(6 * l / (0.2 * total)));
+          const at = (q) => [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * q, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * q];
+          for (let j = 0; j < n; j++) {
+            el('polyline', { points: `${P(at(j / n))} ${P(at((j + 1) / n))}`, stroke: mix(cold, hot, (done + l * (j + 0.5) / n) / total), 'stroke-width': sw, 'stroke-linecap': 'round', fill: 'none' }, svg);
+          }
+          done += l;
+        });
+      }
+    } else {
+      const along = s.orient === 'length', id = 'thumb-g' + (++thumbId);
+      const a = [ox, oy], b = along ? [ox + s.L * k, oy] : [ox, oy + s.W * k];
+      const lg = el('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, svg);
+      el('stop', { offset: 0.1, 'stop-color': cold }, lg); el('stop', { offset: 0.9, 'stop-color': hot }, lg);
+      const m = s.margin, hw = s.header;
+      for (const u of [m, g.run - m - hw]) {
+        const [x, y, ww, hh] = along ? [u, m, hw, g.span - 2 * m] : [m, u, g.span - 2 * m, hw];
+        el('rect', { x: ox + x * k, y: oy + y * k, width: ww * k, height: hh * k, fill: u === m ? cold : hot }, svg);
+      }
+      // A straight line has no bounding-box height, hence the user-space gradient.
+      for (const { pts } of paths) el('polyline', { points: pts.map(P).join(' '), stroke: `url(#${id})`, 'stroke-width': sw, fill: 'none' }, svg);
+    }
+    if (opts.flow) paths.forEach(({ pts }, i) => flowLine(svg, pts.map(P).join(' '), opts.flow[i % opts.flow.length], Math.min(2.6, Math.max(0.9, sw * 0.3))));
+    if (opts.sources !== false && s.heatArea === 'sources') {
+      for (const c of s.sources) el('rect', { x: ox + (c.x - c.w / 2) * k, y: oy + (c.y - c.h / 2) * k, width: c.w * k, height: c.h * k, rx: 1.5, class: 'thumb-src' }, svg);
+    }
+    return svg;
+  }
+
   /** Source rectangles in plate coordinates (x along length, y along width, centre). */
-  function drawSources(svg, s, view, editable, results) {
+  function drawSources(svg, s, view, editable, results, avoid) {
     const { k, padL, padT } = view;
     (s.sources || []).forEach((src, i) => {
       const x = padL + (src.x - src.w / 2) * 1e3 * k, y = padT + (src.y - src.h / 2) * 1e3 * k;
@@ -191,13 +275,20 @@
       const maxLen = Math.max(...lines.map((l) => l.length));
       const fs = Math.min(12, h / 3.2, (w - 6) / (maxLen * 0.6 + 1.2));
       if (fs < 6.5) return; // too small to label legibly; the table and tooltip carry the values
+      const lh = lines.length * (fs + 2) + 5;
+      let cy = y + h / 2;
+      if (avoid && Math.abs(avoid[0] - x - w / 2) < maxLen * fs * 0.3 + 12 && Math.abs(avoid[1] - cy) < lh / 2 + 9) {
+        // Keep the label clear of the hottest-point marker, inside the component when it fits.
+        const up = avoid[1] - 10 - lh / 2, down = avoid[1] + 10 + lh / 2;
+        cy = up - lh / 2 >= y ? up : down + lh / 2 <= y + h ? down : cy;
+      }
       if (r) {
         // On the map, labels sit on a solid tag so they stay legible over any colour.
-        const tw = maxLen * fs * 0.6 + 8, thh = lines.length * (fs + 2) + 5;
-        el('rect', { x: x + w / 2 - tw / 2, y: y + h / 2 - thh / 2, width: tw, height: thh, rx: 3, class: 'src-tag' }, g);
+        const tw = maxLen * fs * 0.6 + 8;
+        el('rect', { x: x + w / 2 - tw / 2, y: cy - lh / 2, width: tw, height: lh, rx: 3, class: 'src-tag' }, g);
       }
       lines.forEach((ln, li) => {
-        text(g, x + w / 2, y + h / 2 + (li - (lines.length - 1) / 2) * (fs + 2) + fs / 3, ln,
+        text(g, x + w / 2, cy + (li - (lines.length - 1) / 2) * (fs + 2) + fs / 3, ln,
           { class: 'src-label' + (li ? ' sub' : '') + (r ? ' plain' : ''), 'text-anchor': 'middle', 'font-size': fs });
       });
     });
@@ -209,6 +300,21 @@
     f = Math.min(1, Math.max(0, f));
     const p = f * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(p));
     return hexToRgb(RAMP[i]).map((c, j) => Math.round(c + (hexToRgb(RAMP[i + 1])[j] - c) * (p - i)));
+  }
+
+  /** Temperature field as a PNG data URL, coloured from Tmin to Tmax. */
+  function mapPicture(T, { nx, ny }, Tmin, Tmax) {
+    const c = document.createElement('canvas');
+    c.width = nx; c.height = ny;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(nx, ny);
+    const span = Math.max(1e-6, Tmax - Tmin);
+    for (let kk = 0; kk < nx * ny; kk++) {
+      const [r, g, b] = rampColor((T[kk] - Tmin) / span);
+      img.data.set([r, g, b, 255], kk * 4);
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL('image/png');
   }
 
   /** Plate temperature map with channel outlines, source labels and the hottest point. */
@@ -223,30 +329,20 @@
     const svg = el('svg', { viewBox: `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`, role: 'img',
       'aria-label': `Plate temperature map, ${Units.format('temp', map.Tmin)} to ${Units.format('temp', map.Tmax)}` }, container);
 
-    const { nx, ny } = map.grid;
-    const c = document.createElement('canvas');
-    c.width = nx; c.height = ny;
-    const ctx = c.getContext('2d');
-    const img = ctx.createImageData(nx, ny);
-    const span = Math.max(1e-6, map.Tmax - map.Tmin);
-    for (let kk = 0; kk < nx * ny; kk++) {
-      const [r, gg, b] = rampColor((map.T[kk] - map.Tmin) / span);
-      img.data.set([r, gg, b, 255], kk * 4);
-    }
-    ctx.putImageData(img, 0, 0);
-    el('image', { href: c.toDataURL('image/png'), x: padL, y: padT, width: Lmm * k, height: Wmm * k, preserveAspectRatio: 'none' }, svg);
+    const image = el('image', { href: mapPicture(map.T, map.grid, map.Tmin, map.Tmax), x: padL, y: padT, width: Lmm * k, height: Wmm * k, preserveAspectRatio: 'none' }, svg);
     el('rect', { x: padL, y: padT, width: Lmm * k, height: Wmm * k, class: 'map-frame' }, svg);
 
     const P = (x, y) => `${(padL + x * 1e3 * k).toFixed(1)},${(padT + y * 1e3 * k).toFixed(1)}`;
     for (const path of Physics2D.channelPaths(s, g)) {
       el('polyline', { points: path.pts.map(([x, y]) => P(x, y)).join(' '), class: 'map-channel', 'stroke-width': Math.max(1, g.a * 1e3 * k) }, svg);
     }
-    if (s.heatArea === 'sources') drawSources(svg, s, { k, padL, padT }, false, map.sources);
-
     const hx = padL + map.hottest.x * 1e3 * k, hy = padT + map.hottest.y * 1e3 * k;
-    el('circle', { cx: hx, cy: hy, r: 6, class: 'hot-mark' }, svg);
-    el('circle', { cx: hx, cy: hy, r: 1.5, class: 'hot-dot' }, svg);
-    return { k, padL, padT, svg };
+    if (s.heatArea === 'sources') drawSources(svg, s, { k, padL, padT }, false, map.sources, [hx, hy]);
+    const mark = el('g', { class: 'hot-group' }, svg);
+    el('circle', { cx: hx, cy: hy, r: 6, class: 'hot-pulse' }, mark);
+    el('circle', { cx: hx, cy: hy, r: 6, class: 'hot-mark' }, mark);
+    el('circle', { cx: hx, cy: hy, r: 1.5, class: 'hot-dot' }, mark);
+    return { k, padL, padT, svg, image };
   }
 
   /** Colour bar for the map legend. */
@@ -283,8 +379,10 @@
     const nA = 7;
     for (let i = 0; i < nA; i++) {
       const x = X(winM * (i + 0.5) / nA);
-      el('line', { x1: x, y1: padT - 22, x2: x, y2: padT - 6, class: 'heat-arrow' }, svg);
-      el('path', { d: `M${x - 3.5} ${padT - 8} L${x + 3.5} ${padT - 8} L${x} ${padT - 2} Z`, class: 'heat-head' }, svg);
+      const arrow = el('g', { class: 'heat-move' }, svg);
+      arrow.style.animationDelay = (-0.23 * (i * 3 % nA)).toFixed(2) + 's';
+      el('line', { x1: x, y1: padT - 22, x2: x, y2: padT - 6, class: 'heat-arrow' }, arrow);
+      el('path', { d: `M${x - 3.5} ${padT - 8} L${x + 3.5} ${padT - 8} L${x} ${padT - 2} Z`, class: 'heat-head' }, arrow);
     }
     text(svg, padL - 8, padT - 10, t('Heat'), { class: 'dim-text', 'text-anchor': 'end' });
 
@@ -311,10 +409,10 @@
       const v1 = s.margin + 0.5 * g.pitch, v2 = v1 + g.pitch;
       const y = Y(s.t) + 0.5;
       el('line', { x1: X(v1), y1: y, x2: X(v2), y2: y, class: 'dim' }, svg);
-      text(svg, (X(v1) + X(v2)) / 2, y - 4, t('pitch {v}', { v: fmtLen(g.pitch) }), { class: 'dim-text', 'text-anchor': 'middle' });
+      if (g.backWall * 1e3 * k > 14) text(svg, (X(v1) + X(v2)) / 2, y - 4, t('pitch {v}', { v: fmtLen(g.pitch) }), { class: 'dim-text', 'text-anchor': 'middle' });
     }
     text(svg, padL - 8, Y(s.t / 2) + 4, 't ' + fmtLen(s.t), { class: 'dim-text', 'text-anchor': 'end' });
   }
 
-  root.Drawing = { drawTop, drawSection, drawMap, mapLegend, rampColor, mix, cssColor };
+  root.Drawing = { drawTop, drawSection, drawMap, mapPicture, mapLegend, thumb, flowLine, rampColor, mix, cssColor };
 })(window);

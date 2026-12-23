@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cold Plate Calculator</title>
   <meta name="description" content="Estimate heat dissipation, coolant temperature rise and pressure drop of liquid- and gas-cooled cold plates for power electronics, batteries and fuel cells.">
+  <link rel="canonical" href="https://ehcrea.github.io/cold-plate-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cold Plate Calculator">
+  <meta property="og:description" content="Free online calculator for liquid- and gas-cooled cold plates: 2D temperature map, animated coolant flow, pressure drop, interactive lessons and step-by-step formulas.">
+  <meta property="og:url" content="https://ehcrea.github.io/cold-plate-calculator/">
+  <meta property="og:image" content="https://ehcrea.github.io/cold-plate-calculator/icons/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Temperature map of a cold plate with three power modules and a serpentine coolant channel">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="icons/favicon-16.png" sizes="16x16" type="image/png">
@@ -16,7 +26,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="css/style.css?v=38">
+  <link rel="stylesheet" href="css/style.css?v=39">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = localStorage.getItem('coldplate.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -56,6 +66,20 @@
       </button>
     </div>
   </header>
+
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="intro-head">
+      <div>
+        <h2 id="intro-title">See where the heat goes in a cold plate</h2>
+        <p>Pick a real application, change anything, and watch temperature, flow and pressure drop respond.</p>
+      </div>
+      <div class="intro-actions">
+        <a class="btn" href="#learn">How cold plates work</a>
+        <button type="button" class="btn" id="gallery-toggle" aria-expanded="true" aria-controls="gallery">Hide examples</button>
+      </div>
+    </div>
+    <div class="gallery anim-zone" id="gallery"></div>
+  </section>
 
   <main class="layout">
     <!-- ================= INPUTS ================= -->
@@ -217,8 +241,18 @@
     </form>
 
     <!-- ================= RESULTS ================= -->
-    <section class="results" aria-live="polite">
-      <div class="card hero" id="hero">
+    <section class="results">
+      <nav class="section-nav" id="section-nav" aria-label="Sections">
+        <a href="#hero">Overview</a>
+        <a href="#plate-card">Layout</a>
+        <a href="#map-card">Temperature map</a>
+        <a href="#results-card">Results</a>
+        <a href="#chart-cards">Charts</a>
+        <a href="#size-card">Design tools</a>
+        <a href="#learn">Learn</a>
+      </nav>
+
+      <div class="card hero" id="hero" aria-live="polite">
         <div class="hero-main">
           <div class="hero-label" id="hero-label">Max. heat dissipation</div>
           <div class="hero-value" id="hero-value">—</div>
@@ -229,24 +263,33 @@
 
       <div class="card issues" id="issues" hidden></div>
 
-      <div class="card">
+      <div class="card anim-zone" id="plate-card">
         <div class="card-head">
           <h2>Plate layout</h2>
           <div class="temp-legend" id="temp-legend"></div>
         </div>
         <div class="drawing" id="drawing"></div>
+        <div class="flow-bar">
+          <button type="button" class="btn btn-small" id="motion"><span class="motion-icon" aria-hidden="true"></span><span id="motion-label"></span></button>
+          <span class="flow-note" id="flow-note"></span>
+        </div>
         <div class="section-wrap">
           <div class="section-title">Cross-section (detail)</div>
           <div class="section" id="section"></div>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card anim-zone" id="map-card">
         <div class="card-head">
           <h2>Plate surface temperature (2D)</h2>
           <div class="temp-legend" id="map-legend"></div>
         </div>
         <div class="map-wrap" id="map"></div>
+        <div class="flow-bar">
+          <button type="button" class="btn btn-small" id="warmup">Play warm-up</button>
+          <span class="warm-track" id="warm-track" hidden><span id="warm-fill"></span></span>
+          <span class="flow-note" id="warm-note" role="status"></span>
+        </div>
         <p class="card-note map-note">Hover over the map to read the local temperature. Channel paths are shown in white.</p>
       </div>
 
@@ -263,8 +306,9 @@
         <p class="card-note map-note">Channel 1 is nearest the inlet port. Manifold model: header friction and momentum (pressure regain in the inlet header, extra loss in the outlet header) against each channel's own pressure drop.</p>
       </div>
 
-      <div class="card">
+      <div class="card" id="results-card">
         <h2>Results</h2>
+        <p class="card-note" id="metric-help" aria-live="polite">Select a value with a dotted underline to see what it means.</p>
         <div class="metrics" id="metrics"></div>
       </div>
 
@@ -281,7 +325,7 @@
         </div>
       </div>
 
-      <div class="grid-cards">
+      <div class="grid-cards" id="chart-cards">
         <div class="card">
           <h2 id="chart1-title">Heat dissipation vs. flow</h2>
           <div class="chart" id="chart1"></div>
@@ -388,6 +432,19 @@
     </section>
   </main>
 
+  <section class="learn" id="learn" aria-labelledby="learn-title">
+    <div class="learn-head">
+      <h2 id="learn-title">How cold plates work</h2>
+      <p>Six short lessons and a prediction game. Almost all of them use the design you have open above.</p>
+    </div>
+    <div class="lessons">
+      <div class="lesson-tabs" id="lesson-tabs" role="tablist" aria-label="Lessons"></div>
+      <div class="lesson card anim-zone" id="lesson" role="tabpanel" tabindex="0"></div>
+    </div>
+  </section>
+
+  <button type="button" class="result-bar" id="result-bar" hidden></button>
+
   <footer class="site-footer">
     <span>© 2026 Eren Tozlu</span>
     <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>
@@ -408,17 +465,18 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="js/units.js?v=38"></script>
-  <script src="js/i18n.js?v=38"></script>
-  <script src="js/data.js?v=38"></script>
-  <script src="js/physics.js?v=38"></script>
-  <script src="js/physics2d.js?v=38"></script>
-  <script src="js/steps.js?v=38"></script>
-  <script src="js/study.js?v=38"></script>
-  <script src="js/transient.js?v=38"></script>
-  <script src="js/drawing.js?v=38"></script>
-  <script src="js/charts.js?v=38"></script>
-  <script src="js/report.js?v=38"></script>
-  <script src="js/app.js?v=38"></script>
+  <script src="js/units.js?v=39"></script>
+  <script src="js/i18n.js?v=39"></script>
+  <script src="js/data.js?v=39"></script>
+  <script src="js/physics.js?v=39"></script>
+  <script src="js/physics2d.js?v=39"></script>
+  <script src="js/steps.js?v=39"></script>
+  <script src="js/study.js?v=39"></script>
+  <script src="js/transient.js?v=39"></script>
+  <script src="js/drawing.js?v=39"></script>
+  <script src="js/charts.js?v=39"></script>
+  <script src="js/guide.js?v=39"></script>
+  <script src="js/report.js?v=39"></script>
+  <script src="js/app.js?v=39"></script>
 </body>
 </html>

@@ -372,6 +372,43 @@ check('limit crossing time and pulse profile', () => {
   near(pr.segments[0].dur, 0.5, 1e-12); near(pr.segments[1].dur, 1.5, 1e-12);
 });
 
+console.log('Lessons');
+const Guide = require('../js/guide.js');
+check('heat steps add up from the hottest point to the coolant inlet for every example', () => {
+  for (const [id, p] of Object.entries(D.PRESETS)) {
+    const s = P.effectiveState(p.state).s;
+    const { base, map } = P2.evaluate(s);
+    const st = Guide.heatSteps(s, base, map);
+    const top = s.heatArea === 'sources' ? Math.max(...map.sources.map((r) => r.Tj)) : base.TsMax;
+    const sum = st.reduce((a, x) => a + x.from - x.to, 0);
+    assert.ok(Math.abs(sum - (top - s.Tin)) < 1e-6, `${id}: ${sum} vs ${top - s.Tin}`);
+  }
+});
+check('flow lesson: ratios are 1 at the design flow; more flow means less resistance and more pump power', () => {
+  const s = D.PRESETS.inverter.state;
+  const one = Guide.flowRatios(s, 1), two = Guide.flowRatios(s, 2);
+  for (const k of ['Rth', 'dp', 'power']) assert.ok(Math.abs(one[k] - 1) < 1e-12, k);
+  assert.ok(two.Rth < 1 && two.dp > 2 && two.power > 4);
+});
+check('channel lesson: narrower channels remove more heat for more pressure drop, in laminar flow', () => {
+  let prev = Guide.splitChannels(1);
+  for (let n = 2; n <= 24; n++) {
+    const r = Guide.splitChannels(n);
+    assert.ok(r.Re < 2300 && r.area > prev.area && r.dp > prev.dp, 'n = ' + n);
+    prev = r;
+  }
+  assert.ok(prev.hA > 2 * Guide.splitChannels(1).hA);
+});
+check('prediction questions have a valid answer closest to the solver value for every example', () => {
+  for (const [id, p] of Object.entries(D.PRESETS)) {
+    const s = P.effectiveState(p.state).s;
+    const { base, map } = P2.evaluate(s);
+    const qs = Guide.questions(s, base, map);
+    assert.ok(qs.length >= 3, id);
+    for (const q of qs) assert.ok(q.answer >= 0 && q.answer < q.options.length && isFinite(q.value), `${id} ${q.id}`);
+  }
+});
+
 console.log('Translations');
 const I18N = require('../js/i18n.js');
 const fs = require('fs');
@@ -401,7 +438,7 @@ check('all data names (presets, materials, fluids, pumps, TIMs) are translated',
 check('every literal t(...) key and solver message template is translated', () => {
   const miss = new Set();
   const need = (k) => { if (k && !KEYS.has(k)) miss.add(k); };
-  for (const f of ['app.js', 'report.js', 'drawing.js', 'charts.js', 'study.js', 'transient.js']) {
+  for (const f of ['app.js', 'report.js', 'drawing.js', 'charts.js', 'study.js', 'transient.js', 'guide.js']) {
     const src = fs.readFileSync(path.join(__dirname, '../js', f), 'utf8');
     for (const m of src.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)) need(m[1].replace(/\\'/g, "'"));
   }
@@ -409,6 +446,10 @@ check('every literal t(...) key and solver message template is translated', () =
   for (const m of phys.matchAll(/(?:\bM|add)\('(?:error|warn|info)', (?:[^']*\? )?'([^']+)'(?: : '([^']+)')?/g)) { need(m[1]); need(m[2]); }
   for (const m of phys.matchAll(/msg: '([^']+)'/g)) need(m[1]);
   for (const k of stepKeys) need(k);
+  const G = require('../js/guide.js');
+  for (const o of [G.STEP_NAMES, G.STEP_ADVICE, G.METRIC_HELP, G.LAYOUT_NAMES]) Object.values(o).forEach(need);
+  Object.keys(G.METRIC_HELP).forEach(need);
+  for (const l of G.LESSONS) { need(l.title); need(l.text); }
   for (const o of ST.SOLVE_FOR) {
     if (typeof o.label === 'string') need(o.label);
     else { need(o.label({ layout: 'serpentine' })); need(o.label({ layout: 'parallelZ' })); }

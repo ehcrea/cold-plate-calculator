@@ -466,14 +466,8 @@
     });
 
     $('#preset').addEventListener('change', (e) => {
-      const p = PRESETS[e.target.value];
-      if (!p) return;
-      state = Object.assign({ kCustom: state.kCustom, rhoCustom: state.rhoCustom, cpCustom: state.cpCustom, sources: [], flowSource: 'fixed', pump: state.pump, customFluid: state.customFluid }, clone(p.state));
-      currentApp = p.name;
-      renderInputs();
-      schedule();
+      loadPreset(e.target.value);
       e.target.value = '';
-      toast(t('Loaded preset: {name}', { name: p.name }));
     });
 
     $('#share').addEventListener('click', async () => {
@@ -626,6 +620,7 @@
       $('#drawing').textContent = t('Fix the geometry errors above to see the layout.');
       $('#section').textContent = '';
     }
+    $('#flow-note').textContent = lastView && lastView.slow > 1 ? t('Slow motion, about {n}× slower than the real flow', { n: Units.fmtNumber(+lastView.slow.toPrecision(1), 0) }) : '';
     renderTempLegend(res);
     renderMap(res, map);
     renderSourcesTable(map);
@@ -636,6 +631,7 @@
     renderCharts(res);
     if (study) study.render();
     if (trans) trans.render();
+    if (guide) guide.render();
   }
 
   /** Headline thermal numbers: from the 2D map when available, otherwise the 1D model. */
@@ -726,11 +722,13 @@
     }
   }
 
+  let lastMapView = null;
   function renderMap(res, map) {
+    lastMapView = null;
     const box = $('#map');
     const lg = $('#map-legend');
     if (!map) { box.textContent = t(state.heatArea === 'sources' && res.ok ? 'Add a heat source to see the temperature map.' : 'No map — resolve the errors above.'); lg.textContent = ''; return; }
-    const view = Drawing.drawMap(box, state, res, map);
+    const view = lastMapView = Drawing.drawMap(box, state, res, map);
     Drawing.mapLegend(lg, map);
     // Hover readout.
     const tip = document.createElement('div');
@@ -885,15 +883,18 @@
     else items.push(['1D quick estimate', t('peak {T}', { T: fmt('temp', res.TsMax) }), t('uniform-heat model')]);
     if (map) items.push(['2D grid', t('{nx} × {ny} cells', { nx: map.grid.nx, ny: map.grid.ny }), t('{d} cell size', { d: fmt('length', map.grid.dx) })]);
     // Labels are English keys; translate them here so the page and the PDF share the rows.
-    return items.map(([k, v, sub]) => [t(k), v, sub]);
+    return items.map(([k, v, sub]) => [t(k), v, sub, k]);
   }
 
   function renderMetrics(res) {
     const box = $('#metrics');
     box.textContent = '';
     if (!res.ok) { box.textContent = t('No results — resolve the errors above.'); return; }
-    for (const [k, v, s] of metricItems(res)) {
-      const d = document.createElement('div'); d.className = 'metric';
+    for (const [k, v, s, key] of metricItems(res)) {
+      // Values with an explanation are buttons that open it above the grid.
+      const why = Guide.METRIC_HELP[key];
+      const d = document.createElement(why ? 'button' : 'div'); d.className = 'metric';
+      if (why) { d.type = 'button'; d.dataset.metric = key; d.setAttribute('aria-expanded', 'false'); }
       const a = document.createElement('div'); a.className = 'k'; a.textContent = k;
       const c = document.createElement('div'); c.className = 'v'; c.textContent = v;
       d.append(a, c);
@@ -1094,7 +1095,7 @@
 
   // ---------- Design studies (comparison, sweep) ----------
 
-  let study = null, trans = null;
+  let study = null, trans = null, guide = null;
   function initStudy() {
     trans = Transient.init({
       t, fmtPower, toast, Physics, Physics2D,
@@ -1113,6 +1114,28 @@
     });
   }
 
+  /** Load an example design (toolbar list and gallery). */
+  function loadPreset(id) {
+    const p = PRESETS[id];
+    if (!p) return;
+    state = Object.assign({ kCustom: state.kCustom, rhoCustom: state.rhoCustom, cpCustom: state.cpCustom, sources: [], flowSource: 'fixed', pump: state.pump, customFluid: state.customFluid }, clone(p.state));
+    currentApp = p.name;
+    renderInputs();
+    schedule();
+    toast(t('Loaded preset: {name}', { name: p.name }));
+  }
+
+  function initGuide() {
+    guide = Guide.init({
+      t, fmtPower, Physics, Physics2D, loadPreset,
+      current: () => ({ state, app: currentApp, s: calcState, res: lastResult, map: lastMap, mapView: lastMapView }),
+      headline: () => ({ label: $('#hero-label').textContent, value: $('#hero-value').textContent, valid: !$('#hero').classList.contains('invalid') }),
+      redrawMap: () => renderMap(lastResult, lastMap),
+      /** Change some inputs of the current design. */
+      patch: (p) => { Object.assign(state, p); renderInputs(); schedule(); },
+    });
+  }
+
   // ---------- Init ----------
   I18N.init();
   populateSelects();
@@ -1122,6 +1145,7 @@
   bindSourceEvents();
   bindPumpEvents();
   initStudy();
+  initGuide();
   renderInputs();
   update();
 })();

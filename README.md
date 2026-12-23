@@ -9,6 +9,9 @@ A browser-based tool for sizing liquid- and gas-cooled cold plates for **power e
 - **Max. heat dissipation** at a given surface temperature limit, or **peak surface temperature** at a given heat load (uniform heating)
 - **Pump curve matching**: pick or enter a pump or blower curve and the rest-of-loop pressure drop. The calculator finds the operating point where pump pressure equals plate plus loop pressure drop, and plots the pump curve against the system curve
 - **Flow distribution** for parallel Z/U layouts: the flow in each channel from a manifold network model, shown as a bar chart and in the channel colours. Starved channels get less heat transfer and run hotter in the 2D map
+- **Animated graphics**: coolant moving through every channel at a speed that follows its own velocity, and a warm-up playback on the temperature map, computed live with the transient 2D model. One button pauses the looping animation, and the system's reduced-motion setting is respected
+- **Example gallery** with a to-scale picture of each application example
+- **Learn section**: six interactive lessons (heat path, laminar and turbulent flow, flow against pump power, channel size, layouts, coolants) and a prediction game, almost all calculated for the design that is open. Result values explain themselves when selected
 - Coolant outlet temperature, pressure drop and its breakdown, and hydraulic pump power
 - Thermal resistance breakdown (coolant capacity, convection, wall conduction, lateral spreading)
 - Reynolds number, flow regime, heat-transfer coefficient, fin efficiency and NTU
@@ -101,6 +104,7 @@ js/physics2d.js     2D plate temperature model with heat sources (also runs in N
 js/steps.js         step-by-step calculation: formulas with substituted values (also runs in Node)
 js/transient.js     transient load card (profile, charts, CSV)
 js/study.js         inverse sizing, parameter sweeps and design comparison (calculation part also runs in Node)
+js/guide.js         example gallery, animation controls, warm-up playback, lessons and prediction game (calculation part also runs in Node)
 js/drawing.js       plate top view and cross-section (SVG)
 js/charts.js        performance curves (SVG)
 js/report.js        PDF design report (jsPDF, loaded on demand)
