@@ -122,6 +122,29 @@ icons/              favicon (SVG/PNG), iOS apple-touch-icon, PWA icons
 - ~~Transient model (fast charge, overload and pulsed loads)~~ (done)
 - Pin fins and turbulators
 
+## Install as an app and use it offline
+
+The calculator is a Progressive Web App: after the first visit it works without an internet connection, in every language and in light and dark mode.
+
+- **In the app:** the About page has an *Install app* button (and Chrome/Edge also show one in the toolbar); browsers without an install prompt get short instructions there instead.
+- **Chrome or Edge (macOS, Windows, Linux):** click the install icon at the right of the address bar, or menu › *Cast, save and share* › *Install page as app*.
+- **Safari on macOS (Sonoma or later):** *File* › *Add to Dock*.
+- **iPhone / iPad:** Share › *Add to Home Screen*. **Android:** menu › *Install app*.
+
+Updates install themselves: when you are online the newest version is always loaded, and the offline copy is refreshed in the background.
+
+**Maintainers:** `sw.js` is generated. After changing, adding or removing any file of the site, run `node tools/build-sw.js` and commit `sw.js` (the cache version is a hash of all files, so this is what makes the update reach installed copies). The tests fail if it is out of date (`node tools/build-sw.js --check`).
+
 ## Author and license
 
-Made by Eren Tozlu, [ehcrea.com](https://ehcrea.com). Released under the [MIT License](LICENSE).
+Made by E. Tozlu, [ehcrea.com](https://ehcrea.com). Released under the [MIT License](LICENSE).
+
+### Language pages and SEO
+
+Each language has its own page (`/`, `/de/`, `/nl/`, `/tr/`, `/es/`) so search engines can index the translations. `index.html` is the template. After changing it or the translations, regenerate the language pages, the SEO tags (title, description, canonical, hreflang, Open Graph, JSON-LD) and `sitemap.xml`:
+
+```bash
+node tools/build-pages.js
+```
+
+The page titles, descriptions and other settings are in `tools/seo.config.js`.

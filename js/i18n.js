@@ -842,35 +842,35 @@
 <p class="about-meta">Los resultados son estimaciones de ingeniería para el dimensionado conceptual (aprox. ±15–30 %). Valide los diseños finales con CFD o ensayos.</p>`,
     },
     about: {
-      en: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Cold Plate Calculator</h2><p>Version 2 · by Eren Tozlu</p></div></div>
+      en: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Cold Plate Calculator</h2><p>Version 2 · by E. Tozlu</p></div></div>
 <p>A free, browser-based tool for first-pass sizing of liquid- and gas-cooled cold plates for power electronics, batteries and fuel-cell systems. It couples a 2D conduction model of the plate with 1D channel hydraulics, pump matching and manifold flow distribution. All calculations run in your browser.</p>
-<p>Made by Eren Tozlu. More engineering tools and projects at <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Made by E. Tozlu. More engineering tools and projects at <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Open source under the <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>; the source code is on <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
-<div class="about-support"><p><strong>Enjoying the calculator?</strong> It is free for everyone and I keep adding features in my spare time. If it saved you time on a project or helped you learn, you can support its development on Patreon. Every contribution, big or small, helps me keep building new engineering tools. Thank you!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support me on Patreon</a></div>
+<div class="about-social"><span class="about-social-label">Follow ehcrea.studio</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>Enjoying the calculator?</strong> It is free for everyone and I keep adding features in my spare time. If it saved you time on a project or helped you learn, you can support its development on Patreon. Every contribution, big or small, helps me keep building new engineering tools. Thank you!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support me on Patreon</a></div>
 <p class="about-meta">Results are engineering estimates. Validate final designs by CFD or test.</p>`,
-      de: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Kühlplatten-Rechner</h2><p>Version 2 · von Eren Tozlu</p></div></div>
+      de: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Kühlplatten-Rechner</h2><p>Version 2 · von E. Tozlu</p></div></div>
 <p>Ein kostenloses Browser-Werkzeug zur Vorauslegung flüssigkeits- und gasgekühlter Kühlplatten für Leistungselektronik, Batterien und Brennstoffzellensysteme. Es koppelt ein 2D-Wärmeleitungsmodell der Platte mit 1D-Kanalhydraulik, Pumpenabgleich und Strömungsverteilung in Verteilern. Alle Berechnungen laufen in Ihrem Browser.</p>
-<p>Entwickelt von Eren Tozlu. Weitere technische Werkzeuge und Projekte auf <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Entwickelt von E. Tozlu. Weitere technische Werkzeuge und Projekte auf <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Open Source unter der <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT-Lizenz</a>; der Quellcode liegt auf <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
-<div class="about-support"><p><strong>Gefällt Ihnen der Rechner?</strong> Er ist für alle kostenlos, und ich erweitere ihn in meiner Freizeit. Wenn er Ihnen bei einem Projekt Zeit gespart oder beim Lernen geholfen hat, können Sie die Weiterentwicklung auf Patreon unterstützen. Jeder Beitrag, ob groß oder klein, hilft mir, neue technische Werkzeuge zu entwickeln. Vielen Dank!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Auf Patreon unterstützen</a></div>
+<div class="about-social"><span class="about-social-label">Folgen Sie ehcrea.studio</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio auf Instagram (öffnet in neuem Tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio auf Facebook (öffnet in neuem Tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>Gefällt Ihnen der Rechner?</strong> Er ist für alle kostenlos, und ich erweitere ihn in meiner Freizeit. Wenn er Ihnen bei einem Projekt Zeit gespart oder beim Lernen geholfen hat, können Sie die Weiterentwicklung auf Patreon unterstützen. Jeder Beitrag, ob groß oder klein, hilft mir, neue technische Werkzeuge zu entwickeln. Vielen Dank!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Auf Patreon unterstützen</a></div>
 <p class="about-meta">Die Ergebnisse sind ingenieurmäßige Abschätzungen. Endgültige Auslegungen per CFD oder Versuch validieren.</p>`,
-      nl: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Koelplaatcalculator</h2><p>Versie 2 · door Eren Tozlu</p></div></div>
+      nl: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Koelplaatcalculator</h2><p>Versie 2 · door E. Tozlu</p></div></div>
 <p>Een gratis browsertool voor het voorontwerp van vloeistof- en gasgekoelde koelplaten voor vermogenselektronica, batterijen en brandstofcelsystemen. Het koppelt een 2D-warmtegeleidingsmodel van de plaat aan 1D-kanaalhydraulica, pompafstemming en stromingsverdeling in verdelers. Alle berekeningen draaien in uw browser.</p>
-<p>Gemaakt door Eren Tozlu. Meer technische tools en projecten op <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Gemaakt door E. Tozlu. Meer technische tools en projecten op <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Open source onder de <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT-licentie</a>; de broncode staat op <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
-<div class="about-support"><p><strong>Bevalt de calculator?</strong> Hij is gratis voor iedereen en ik voeg in mijn vrije tijd nieuwe functies toe. Heeft hij u tijd bespaard bij een project of geholpen bij het leren, dan kunt u de verdere ontwikkeling steunen via Patreon. Elke bijdrage, groot of klein, helpt me nieuwe technische tools te maken. Dank u wel!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Steun mij op Patreon</a></div>
+<div class="about-social"><span class="about-social-label">Volg ehcrea.studio</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio op Instagram (opent in nieuw tabblad)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio op Facebook (opent in nieuw tabblad)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>Bevalt de calculator?</strong> Hij is gratis voor iedereen en ik voeg in mijn vrije tijd nieuwe functies toe. Heeft hij u tijd bespaard bij een project of geholpen bij het leren, dan kunt u de verdere ontwikkeling steunen via Patreon. Elke bijdrage, groot of klein, helpt me nieuwe technische tools te maken. Dank u wel!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Steun mij op Patreon</a></div>
 <p class="about-meta">De resultaten zijn technische schattingen. Valideer definitieve ontwerpen met CFD of test.</p>`,
-      tr: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Soğutma Plakası Hesaplayıcı</h2><p>Sürüm 2 · Eren Tozlu</p></div></div>
+      tr: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Soğutma Plakası Hesaplayıcı</h2><p>Sürüm 2 · E. Tozlu</p></div></div>
 <p>Güç elektroniği, bataryalar ve yakıt hücresi sistemleri için sıvı ve gaz soğutmalı soğutma plakalarının ön boyutlandırması için ücretsiz, tarayıcı tabanlı bir araç. Plakanın 2B iletim modelini 1B kanal hidroliği, pompa eşleştirme ve kollektör akış dağılımıyla birleştirir. Tüm hesaplamalar tarayıcınızda çalışır.</p>
-<p>Eren Tozlu tarafından geliştirildi. Daha fazla mühendislik aracı ve proje: <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>E. Tozlu tarafından geliştirildi. Daha fazla mühendislik aracı ve proje: <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p><a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT Lisansı</a> altında açık kaynaklıdır; kaynak kodu <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a> üzerindedir.</p>
-<div class="about-support"><p><strong>Hesaplayıcıyı beğendiniz mi?</strong> Herkes için ücretsiz ve boş zamanlarımda yeni özellikler eklemeye devam ediyorum. Bir projede zaman kazandırdıysa ya da öğrenmenize yardımcı olduysa, gelişimini Patreon üzerinden destekleyebilirsiniz. Büyük ya da küçük her katkı, yeni mühendislik araçları geliştirmeye devam etmeme yardımcı olur. Teşekkürler!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Patreon'da destek olun</a></div>
+<div class="about-social"><span class="about-social-label">ehcrea.studio'yu takip edin</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="Instagram'da ehcrea.studio (yeni sekmede açılır)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="Facebook'ta ehcrea.studio (yeni sekmede açılır)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>Hesaplayıcıyı beğendiniz mi?</strong> Herkes için ücretsiz ve boş zamanlarımda yeni özellikler eklemeye devam ediyorum. Bir projede zaman kazandırdıysa ya da öğrenmenize yardımcı olduysa, gelişimini Patreon üzerinden destekleyebilirsiniz. Büyük ya da küçük her katkı, yeni mühendislik araçları geliştirmeye devam etmeme yardımcı olur. Teşekkürler!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Patreon'da destek olun</a></div>
 <p class="about-meta">Sonuçlar mühendislik tahminidir. Nihai tasarımları CFD veya testle doğrulayın.</p>`,
-      es: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Calculadora de placas frías</h2><p>Versión 2 · por Eren Tozlu</p></div></div>
+      es: `<div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Calculadora de placas frías</h2><p>Versión 2 · por E. Tozlu</p></div></div>
 <p>Una herramienta gratuita en el navegador para el dimensionado preliminar de placas frías refrigeradas por líquido y gas para electrónica de potencia, baterías y sistemas de pila de combustible. Acopla un modelo 2D de conducción de la placa con hidráulica 1D de canales, ajuste de bomba y distribución del caudal en colectores. Todos los cálculos se ejecutan en su navegador.</p>
-<p>Creado por Eren Tozlu. Más herramientas y proyectos de ingeniería en <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Creado por E. Tozlu. Más herramientas y proyectos de ingeniería en <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Código abierto bajo la <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">licencia MIT</a>; el código fuente está en <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
-<div class="about-support"><p><strong>¿Le resulta útil la calculadora?</strong> Es gratuita para todos y sigo añadiendo funciones en mi tiempo libre. Si le ha ahorrado tiempo en un proyecto o le ha ayudado a aprender, puede apoyar su desarrollo en Patreon. Cada aportación, grande o pequeña, me ayuda a seguir creando nuevas herramientas de ingeniería. ¡Gracias!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Apóyeme en Patreon</a></div>
+<div class="about-social"><span class="about-social-label">Siga a ehcrea.studio</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio en Instagram (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio en Facebook (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>¿Le resulta útil la calculadora?</strong> Es gratuita para todos y sigo añadiendo funciones en mi tiempo libre. Si le ha ahorrado tiempo en un proyecto o le ha ayudado a aprender, puede apoyar su desarrollo en Patreon. Cada aportación, grande o pequeña, me ayuda a seguir creando nuevas herramientas de ingeniería. ¡Gracias!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Apóyeme en Patreon</a></div>
 <p class="about-meta">Los resultados son estimaciones de ingeniería. Valide los diseños finales con CFD o ensayos.</p>`,
     },
     srcnote: {
@@ -944,6 +944,24 @@
     },
   };
 
+  // Page title and description per language (search results, link previews).
+  const META = {
+    title: {
+      en: "Cold Plate Calculator: liquid cooling, pressure drop and temperature map",
+      de: "Kühlplatten-Rechner: Flüssigkeitskühlung, Druckverlust und Temperaturfeld",
+      nl: "Koelplaatcalculator: vloeistofkoeling, drukval en temperatuurverdeling",
+      tr: "Soğutma Plakası Hesaplayıcı: sıvı soğutma, basınç düşümü ve sıcaklık dağılımı",
+      es: "Calculadora de placas frías: refrigeración líquida, pérdida de presión y mapa de temperaturas",
+    },
+    description: {
+      en: "Free online cold plate calculator for power electronics, batteries and fuel cells: place heat sources, see a 2D temperature map, coolant temperature rise, pressure drop, pump operating point and flow per channel, then export a PDF design report.",
+      de: "Kostenloser Online-Rechner für Kühlplatten in Leistungselektronik, Batterien und Brennstoffzellen: Wärmequellen platzieren, 2D-Temperaturfeld, Kühlmittelerwärmung, Druckverlust, Pumpenbetriebspunkt und Durchfluss je Kanal sehen und einen PDF-Auslegungsbericht exportieren.",
+      nl: "Gratis online koelplaatcalculator voor vermogenselektronica, batterijen en brandstofcellen: plaats warmtebronnen en bekijk een 2D-temperatuurverdeling, temperatuurstijging van het koelmiddel, drukval, werkpunt van de pomp en debiet per kanaal; exporteer een PDF-ontwerprapport.",
+      tr: "Güç elektroniği, bataryalar ve yakıt hücreleri için ücretsiz çevrim içi soğutma plakası hesaplayıcısı: ısı kaynaklarını yerleştirin; 2B sıcaklık dağılımını, soğutucu sıcaklık artışını, basınç düşümünü, pompa çalışma noktasını ve kanal başına debiyi görün; PDF tasarım raporu alın.",
+      es: "Calculadora gratuita en línea de placas frías para electrónica de potencia, baterías y pilas de combustible: coloque fuentes de calor y vea un mapa 2D de temperaturas, el aumento de temperatura del refrigerante, la pérdida de presión, el punto de funcionamiento de la bomba y el caudal por canal; exporte un informe de diseño en PDF.",
+    },
+  };
+
   const DICT = { de: {}, nl: {}, tr: {}, es: {} };
   for (const [en, de, nl, tr, es] of ROWS) { DICT.de[en] = de; DICT.nl[en] = nl; DICT.tr[en] = tr; DICT.es[en] = es; }
 
@@ -986,10 +1004,15 @@
     for (const a of staticNodes.attrs) a.el.setAttribute(a.attr, t(a.en));
     for (const el of document.querySelectorAll('[data-i18n-html]')) {
       const block = HTML[el.dataset.i18nHtml];
-      if (block) el.innerHTML = block[lang] || block.en; // trusted static content defined above
+      if (!block) continue;
+      let html = block[lang] || block.en; // trusted static content defined above
+      // Language pages live one folder down: point relative image paths up a level.
+      const page = document.documentElement.dataset.page;
+      if (page && page !== 'en') html = html.replace(/(src|href)="icons\//g, '$1="../icons/');
+      el.innerHTML = html;
     }
     document.documentElement.lang = lang;
-    document.title = t('Cold Plate Calculator');
+    document.title = META.title[lang];
   }
 
   const I18N = {
@@ -1003,8 +1026,18 @@
       let saved = null;
       try { saved = localStorage.getItem(STORE_KEY); } catch (e) { /* storage unavailable */ }
       const nav = (typeof navigator !== 'undefined' && navigator.language || 'en').slice(0, 2).toLowerCase();
-      lang = LANGS[saved] ? saved : LANGS[nav] ? nav : 'en';
+      // A language page (/de/, /nl/, …) always shows its own language.
+      const page = typeof document !== 'undefined' && document.documentElement.dataset.page;
+      lang = LANGS[page] ? page : LANGS[saved] ? saved : LANGS[nav] ? nav : 'en';
       applyStatic();
+    },
+    /** On a language page, go to the page of language l (keeping the #hash); false elsewhere. */
+    goToLang(l) {
+      const page = typeof document !== 'undefined' && document.documentElement.dataset.page;
+      if (!page || !LANGS[l]) return false;
+      try { localStorage.setItem(STORE_KEY, l); } catch (e) { /* storage unavailable */ }
+      location.href = (page === 'en' ? '' : '../') + (l === 'en' ? '' : l + '/') + location.hash;
+      return true;
     },
     setLang(l) {
       if (!LANGS[l]) return;
@@ -1015,6 +1048,9 @@
     /** All English keys (used by the test that checks every t('…') call has translations). */
     keys: () => ROWS.map((r) => r[0]),
     rows: () => ROWS,
+    html: () => HTML,
+    meta: () => META,
+    dict: () => DICT,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = I18N;
