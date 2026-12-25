@@ -3,7 +3,7 @@
 const I18N = require('../js/i18n.js');
 
 module.exports = {
-  base: 'https://ehcrea.github.io/cold-plate-calculator/',
+  base: 'https://tools.ehcrea.com/cold-plate-calculator/',
   repo: 'https://github.com/ehcrea/cold-plate-calculator',
   name: 'Cold Plate Calculator',
   ogImage: 'icons/og-image.png',

@@ -1,6 +1,6 @@
 # Cold Plate Calculator
 
-**Live:** https://ehcrea.github.io/cold-plate-calculator/
+**Live:** https://tools.ehcrea.com/cold-plate-calculator/
 
 A browser-based tool for sizing liquid- and gas-cooled cold plates for **power electronics**, **battery modules** and **fuel-cell systems**. Enter the plate, channel layout and coolant, and it estimates:
 
