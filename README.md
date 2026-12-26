@@ -25,7 +25,7 @@ A browser-based tool for sizing liquid- and gas-cooled cold plates for **power e
 - A short **Help** guide (how to use, reading the results, typical values) and an **About** page
 - Design warnings: erosion velocity, freezing and boiling margins, manifold maldistribution, Mach number and gas compressibility, material compatibility
 
-Available in **English, German, Dutch, Turkish and Spanish**: the interface, design checks and PDF report, with local number formatting. Switches between **SI and Imperial** units, and between light and dark themes. It can be installed to a phone's home screen (iOS app icon and web app manifest included). **Export PDF** downloads a design report (inputs, results, plate drawing, breakdowns, performance curves, design checks), and every design can be shared as a link.
+Available in **English, German, Dutch, Turkish and Spanish**: the interface, design checks and PDF report, with local number formatting. Switches between **SI and Imperial** units, and between light and dark themes. It can be installed to a phone's home screen (iOS app icon and web app manifest included). **PDF report** downloads a design report (inputs, results, plate drawing, breakdowns, performance curves, design checks), and every design can be shared as a link.
 
 > **v2 is an engineering estimate:** a 2D plate conduction model coupled to 1D channel hydraulics, meant for concept sizing (roughly ±15–30 %). Validate final designs with CFD or testing.
 

@@ -44,7 +44,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/style.css?v=50">
+  <link rel="stylesheet" href="../css/style.css?v=51">
+  <link rel="stylesheet" href="../css/suite.css?v=51">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('coldplate.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -63,23 +64,23 @@
       <label class="preset">
         <span class="sr-only">Ejemplo de aplicación</span>
         <select id="preset" aria-label="Ejemplo de aplicación">
-          <option value="">Cargar ejemplo de aplicación…</option>
+          <option value="">Cargar ejemplo…</option>
         </select>
       </label>
       <div class="seg" role="radiogroup" aria-label="Sistema de unidades" id="units">
-        <button type="button" role="radio" data-units="SI" aria-checked="true">SI</button>
-        <button type="button" role="radio" data-units="IMP" aria-checked="false">Imperial</button>
+        <button type="button" role="radio" data-units="SI" aria-checked="true">Métrico</button>
+        <button type="button" role="radio" data-units="IMP" aria-checked="false">EE. UU.</button>
       </div>
+      <button data-more type="button" class="btn" id="share" title="Copiar un enlace con este diseño">Copiar enlace</button>
+      <button data-more type="button" class="btn btn-primary" id="export-pdf" title="Descargar un informe de diseño en PDF">Informe PDF</button>
+      <button data-more type="button" class="btn" id="print" title="Imprimir esta página">Imprimir</button>
+      <button type="button" class="btn" data-dialog="help" title="Cómo usar la calculadora">Ayuda</button>
+      <button data-more type="button" class="btn" data-dialog="about" title="Acerca de esta calculadora">Acerca de</button>
       <label class="lang">
         <span class="sr-only">Idioma</span>
         <select id="lang" aria-label="Idioma"></select>
       </label>
-      <button type="button" class="btn" id="share" title="Copiar un enlace con este diseño">Copiar enlace</button>
-      <button type="button" class="btn btn-primary" id="export-pdf" title="Descargar un informe de diseño en PDF">Exportar PDF</button>
-      <button type="button" class="btn" id="print" title="Imprimir esta página">Imprimir</button>
-      <button type="button" class="btn" data-dialog="help" title="Cómo usar la calculadora">Ayuda</button>
-      <button type="button" class="btn" data-dialog="about" title="Acerca de esta calculadora">Acerca de</button>
-      <button type="button" class="btn btn-icon" id="theme" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema">
+      <button data-more type="button" class="btn btn-icon" id="theme" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
       </button>
     </div>
@@ -476,17 +477,18 @@
 
   <footer class="site-footer">
     <span>© 2026 E. Tozlu</span>
+    <a href="https://tools.ehcrea.com/" data-suite="tools">Más herramientas de ingeniería</a>
     <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>
-    <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a>
-    <a href="#help" data-dialog="help">Ayuda</a>
-    <a href="#about" data-dialog="about">Acerca de</a>
+    <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener" data-suite="license">Licencia MIT</a>
+    <a href="#help" data-dialog="help" data-suite="help">Ayuda</a>
+    <a href="#about" data-dialog="about" data-suite="about">Acerca de</a>
   </footer>
 
   <dialog class="about" id="about" aria-labelledby="about-title">
     <form method="dialog"><button class="btn btn-icon about-close" title="Cerrar" aria-label="Cerrar">✕</button></form>
     <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Calculadora de placas frías</h2><p>Versión 2 · por E. Tozlu</p></div></div>
 <p>Una herramienta gratuita en el navegador para el dimensionado preliminar de placas frías refrigeradas por líquido y gas para electrónica de potencia, baterías y sistemas de pila de combustible. Acopla un modelo 2D de conducción de la placa con hidráulica 1D de canales, ajuste de bomba y distribución del caudal en colectores. Todos los cálculos se ejecutan en su navegador.</p>
-<p>Creado por E. Tozlu. Más herramientas y proyectos de ingeniería en <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Creado por E. Tozlu. Más herramientas y proyectos de ingeniería en <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> y <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Código abierto bajo la <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">licencia MIT</a>; el código fuente está en <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
 <div class="about-social"><span class="about-social-label">Siga a ehcrea.studio</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio en Instagram (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio en Facebook (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>¿Le resulta útil la calculadora?</strong> Es gratuita para todos y sigo añadiendo funciones en mi tiempo libre. Si le ha ahorrado tiempo en un proyecto o le ha ayudado a aprender, puede apoyar su desarrollo en Patreon. Cada aportación, grande o pequeña, me ayuda a seguir creando nuevas herramientas de ingeniería. ¡Gracias!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Apóyeme en Patreon</a></div>
 <p class="about-meta">Los resultados son estimaciones de ingeniería. Valide los diseños finales con CFD o ensayos.</p><!--/i18n:about--></div>
@@ -496,7 +498,7 @@
     <form method="dialog"><button class="btn btn-icon about-close" title="Cerrar" aria-label="Cerrar">✕</button></form>
     <div data-i18n-html="help"><!--i18n:help--><h2 id="help-title">Cómo se usa</h2>
 <p>Complete los datos de la izquierda de arriba abajo; los resultados de la derecha se actualizan mientras escribe.</p>
-<ol><li><b>Empiece con un ejemplo.</b> Elija un ejemplo de aplicación en la barra de herramientas y adáptelo. Puede cambiar entre unidades SI/imperiales y de idioma en cualquier momento.</li><li><b>Placa.</b> Longitud, anchura, espesor y material. Una conductividad mayor reparte mejor el calor entre los canales.</li><li><b>Disposición del flujo.</b> Serpentín: un canal largo (o pocos circuitos), refrigeración uniforme pero mayor pérdida de presión. Paralelo Z/U: muchos canales cortos alimentados por colectores, baja pérdida de presión; revise la tarjeta de distribución del caudal.</li><li><b>Sección del canal.</b> Redonda, cuadrada o rectangular. La profundidad del canal más la pared de la cara calentada deben caber en el espesor de la placa.</li><li><b>Refrigerante.</b> Fluido, temperatura y presión de entrada, y un caudal fijo o una curva de bomba; con curva de bomba, el punto de funcionamiento se calcula automáticamente.</li><li><b>Aporte de calor.</b> Calor uniforme: indique una potencia para obtener la temperatura máxima, o una temperatura superficial máxima para obtener la capacidad. Fuentes de calor: añada componentes con potencia, superficie, TIM y R<sub>jc</sub>, y arrástrelos en la disposición de la placa.</li></ol>
+<ol><li><b>Empiece con un ejemplo.</b> Elija un ejemplo de aplicación en la barra de herramientas y adáptelo. Puede cambiar entre unidades métricas/EE. UU. y de idioma en cualquier momento.</li><li><b>Placa.</b> Longitud, anchura, espesor y material. Una conductividad mayor reparte mejor el calor entre los canales.</li><li><b>Disposición del flujo.</b> Serpentín: un canal largo (o pocos circuitos), refrigeración uniforme pero mayor pérdida de presión. Paralelo Z/U: muchos canales cortos alimentados por colectores, baja pérdida de presión; revise la tarjeta de distribución del caudal.</li><li><b>Sección del canal.</b> Redonda, cuadrada o rectangular. La profundidad del canal más la pared de la cara calentada deben caber en el espesor de la placa.</li><li><b>Refrigerante.</b> Fluido, temperatura y presión de entrada, y un caudal fijo o una curva de bomba; con curva de bomba, el punto de funcionamiento se calcula automáticamente.</li><li><b>Aporte de calor.</b> Calor uniforme: indique una potencia para obtener la temperatura máxima, o una temperatura superficial máxima para obtener la capacidad. Fuentes de calor: añada componentes con potencia, superficie, TIM y R<sub>jc</sub>, y arrástrelos en la disposición de la placa.</li></ol>
 <h3>Interpretar los resultados</h3>
 <ul><li>El titular muestra la capacidad, la temperatura máxima o la unión más caliente. Las advertencias y notas señalan problemas de diseño.</li><li>Pase el cursor sobre el mapa 2D para leer temperaturas locales. La tabla de componentes muestra las temperaturas de placa, encapsulado y unión con el margen hasta cada límite.</li><li>Las barras de desglose muestran qué resistencia térmica o pérdida de presión domina: mejore primero la mayor.</li><li><b>Carga transitoria</b> muestra cómo evolucionan las temperaturas durante una sobrecarga, un arranque en frío o pulsos, y cuánto puede durar una carga antes de alcanzar un límite.</li>
 <li><b>Dimensionar para un objetivo</b> encuentra el caudal más bajo, el menor número de canales, la placa más delgada o el refrigerante más caliente que cumple su límite. El <b>barrido de parámetros</b> muestra cómo influye un dato en el resultado; la <b>comparación de diseños</b> pone las variantes guardadas lado a lado.</li>
@@ -504,24 +506,25 @@
 <h3>Valores típicos</h3>
 <ul><li>Velocidad en el canal con agua/glicol: 0,5–2 m/s (aluminio ≲ 2 m/s por erosión).</li><li>Aumento de temperatura del refrigerante: 3–10 K para una buena uniformidad.</li><li>TIM: pasta térmica ≈ 0,05–0,2 K·cm²/W, gap pads ≈ 1–5 K·cm²/W.</li></ul>
 <h3>Guardar y compartir</h3>
-<p>Su diseño se guarda automáticamente en este navegador. <b>Copiar enlace</b> crea una URL con todos los datos, <b>Exportar PDF</b> genera un informe de diseño con los pasos de cálculo e <b>Imprimir</b> imprime la página.</p>
+<p>Su diseño se guarda automáticamente en este navegador. <b>Copiar enlace</b> crea una URL con todos los datos, <b>Informe PDF</b> genera un informe de diseño con los pasos de cálculo e <b>Imprimir</b> imprime la página.</p>
 <p class="about-meta">Los resultados son estimaciones de ingeniería para el dimensionado conceptual (aprox. ±15–30 %). Valide los diseños finales con CFD o ensayos.</p><!--/i18n:help--></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../js/units.js?v=50"></script>
-  <script src="../js/i18n.js?v=50"></script>
-  <script src="../js/data.js?v=50"></script>
-  <script src="../js/physics.js?v=50"></script>
-  <script src="../js/physics2d.js?v=50"></script>
-  <script src="../js/steps.js?v=50"></script>
-  <script src="../js/study.js?v=50"></script>
-  <script src="../js/transient.js?v=50"></script>
-  <script src="../js/drawing.js?v=50"></script>
-  <script src="../js/charts.js?v=50"></script>
-  <script src="../js/guide.js?v=50"></script>
-  <script src="../js/report.js?v=50"></script>
-  <script src="../js/app.js?v=50"></script>
+  <script src="../js/units.js?v=51"></script>
+  <script src="../js/i18n.js?v=51"></script>
+  <script src="../js/data.js?v=51"></script>
+  <script src="../js/physics.js?v=51"></script>
+  <script src="../js/physics2d.js?v=51"></script>
+  <script src="../js/steps.js?v=51"></script>
+  <script src="../js/study.js?v=51"></script>
+  <script src="../js/transient.js?v=51"></script>
+  <script src="../js/drawing.js?v=51"></script>
+  <script src="../js/charts.js?v=51"></script>
+  <script src="../js/guide.js?v=51"></script>
+  <script src="../js/report.js?v=51"></script>
+  <script src="../js/app.js?v=51"></script>
+<script src="../js/suite.js?v=51" data-tool="cold"></script>
 </body>
 </html>

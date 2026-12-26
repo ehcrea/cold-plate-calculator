@@ -44,7 +44,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/style.css?v=50">
+  <link rel="stylesheet" href="../css/style.css?v=51">
+  <link rel="stylesheet" href="../css/suite.css?v=51">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('coldplate.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -63,23 +64,23 @@
       <label class="preset">
         <span class="sr-only">Anwendungsvorlage</span>
         <select id="preset" aria-label="Anwendungsvorlage">
-          <option value="">Anwendungsvorlage laden…</option>
+          <option value="">Beispiel laden…</option>
         </select>
       </label>
       <div class="seg" role="radiogroup" aria-label="Einheitensystem" id="units">
-        <button type="button" role="radio" data-units="SI" aria-checked="true">SI</button>
-        <button type="button" role="radio" data-units="IMP" aria-checked="false">Imperial</button>
+        <button type="button" role="radio" data-units="SI" aria-checked="true">Metrisch</button>
+        <button type="button" role="radio" data-units="IMP" aria-checked="false">US</button>
       </div>
+      <button data-more type="button" class="btn" id="share" title="Link zu diesem Entwurf kopieren">Link kopieren</button>
+      <button data-more type="button" class="btn btn-primary" id="export-pdf" title="PDF-Auslegungsbericht herunterladen">PDF-Bericht</button>
+      <button data-more type="button" class="btn" id="print" title="Diese Seite drucken">Drucken</button>
+      <button type="button" class="btn" data-dialog="help" title="So benutzen Sie den Rechner">Hilfe</button>
+      <button data-more type="button" class="btn" data-dialog="about" title="Über diesen Rechner">Über</button>
       <label class="lang">
         <span class="sr-only">Sprache</span>
         <select id="lang" aria-label="Sprache"></select>
       </label>
-      <button type="button" class="btn" id="share" title="Link zu diesem Entwurf kopieren">Link kopieren</button>
-      <button type="button" class="btn btn-primary" id="export-pdf" title="PDF-Auslegungsbericht herunterladen">PDF exportieren</button>
-      <button type="button" class="btn" id="print" title="Diese Seite drucken">Drucken</button>
-      <button type="button" class="btn" data-dialog="help" title="So benutzen Sie den Rechner">Hilfe</button>
-      <button type="button" class="btn" data-dialog="about" title="Über diesen Rechner">Über</button>
-      <button type="button" class="btn btn-icon" id="theme" title="Hell/Dunkel umschalten" aria-label="Design umschalten">
+      <button data-more type="button" class="btn btn-icon" id="theme" title="Hell/Dunkel umschalten" aria-label="Design umschalten">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
       </button>
     </div>
@@ -476,17 +477,18 @@
 
   <footer class="site-footer">
     <span>© 2026 E. Tozlu</span>
+    <a href="https://tools.ehcrea.com/" data-suite="tools">Weitere Ingenieur-Rechner</a>
     <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>
-    <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT-Lizenz</a>
-    <a href="#help" data-dialog="help">Hilfe</a>
-    <a href="#about" data-dialog="about">Über</a>
+    <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener" data-suite="license">MIT-Lizenz</a>
+    <a href="#help" data-dialog="help" data-suite="help">Hilfe</a>
+    <a href="#about" data-dialog="about" data-suite="about">Über</a>
   </footer>
 
   <dialog class="about" id="about" aria-labelledby="about-title">
     <form method="dialog"><button class="btn btn-icon about-close" title="Schließen" aria-label="Schließen">✕</button></form>
     <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Kühlplatten-Rechner</h2><p>Version 2 · von E. Tozlu</p></div></div>
 <p>Ein kostenloses Browser-Werkzeug zur Vorauslegung flüssigkeits- und gasgekühlter Kühlplatten für Leistungselektronik, Batterien und Brennstoffzellensysteme. Es koppelt ein 2D-Wärmeleitungsmodell der Platte mit 1D-Kanalhydraulik, Pumpenabgleich und Strömungsverteilung in Verteilern. Alle Berechnungen laufen in Ihrem Browser.</p>
-<p>Entwickelt von E. Tozlu. Weitere technische Werkzeuge und Projekte auf <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Entwickelt von E. Tozlu. Weitere technische Werkzeuge und Projekte auf <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> und <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Open Source unter der <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT-Lizenz</a>; der Quellcode liegt auf <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
 <div class="about-social"><span class="about-social-label">Folgen Sie ehcrea.studio</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio auf Instagram (öffnet in neuem Tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio auf Facebook (öffnet in neuem Tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>Gefällt Ihnen der Rechner?</strong> Er ist für alle kostenlos, und ich erweitere ihn in meiner Freizeit. Wenn er Ihnen bei einem Projekt Zeit gespart oder beim Lernen geholfen hat, können Sie die Weiterentwicklung auf Patreon unterstützen. Jeder Beitrag, ob groß oder klein, hilft mir, neue technische Werkzeuge zu entwickeln. Vielen Dank!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Auf Patreon unterstützen</a></div>
 <p class="about-meta">Die Ergebnisse sind ingenieurmäßige Abschätzungen. Endgültige Auslegungen per CFD oder Versuch validieren.</p><!--/i18n:about--></div>
@@ -496,7 +498,7 @@
     <form method="dialog"><button class="btn btn-icon about-close" title="Schließen" aria-label="Schließen">✕</button></form>
     <div data-i18n-html="help"><!--i18n:help--><h2 id="help-title">So geht’s</h2>
 <p>Arbeiten Sie die Eingaben links von oben nach unten durch; die Ergebnisse rechts werden sofort aktualisiert.</p>
-<ol><li><b>Mit einem Beispiel beginnen.</b> Wählen Sie in der Werkzeugleiste eine Anwendungsvorlage und passen Sie sie an. SI/Imperial und Sprache lassen sich jederzeit umschalten.</li><li><b>Platte.</b> Länge, Breite, Dicke und Werkstoff. Eine höhere Wärmeleitfähigkeit verteilt die Wärme besser zwischen den Kanälen.</li><li><b>Strömungsführung.</b> Mäander: ein langer Kanal (oder wenige Kreise), gleichmäßige Kühlung, aber höherer Druckverlust. Parallel Z/U: viele kurze Kanäle über Verteiler, geringer Druckverlust; prüfen Sie die Karte zur Strömungsverteilung.</li><li><b>Kanalquerschnitt.</b> Rund, quadratisch oder rechteckig. Kanaltiefe plus Wand der beheizten Seite müssen in die Plattendicke passen.</li><li><b>Kühlmittel.</b> Medium, Eintrittstemperatur und -druck sowie ein fester Durchfluss oder eine Pumpenkennlinie; mit Kennlinie wird der Betriebspunkt automatisch bestimmt.</li><li><b>Wärmeeintrag.</b> Gleichmäßig: Leistung eingeben für die Maximaltemperatur oder eine maximale Oberflächentemperatur für die Leistungsgrenze. Wärmequellen: Bauteile mit Leistung, Grundfläche, TIM und R<sub>jc</sub> anlegen und im Plattenlayout verschieben.</li></ol>
+<ol><li><b>Mit einem Beispiel beginnen.</b> Wählen Sie in der Werkzeugleiste ein Beispiel und passen Sie es an. Metrisch/US und Sprache lassen sich jederzeit umschalten.</li><li><b>Platte.</b> Länge, Breite, Dicke und Werkstoff. Eine höhere Wärmeleitfähigkeit verteilt die Wärme besser zwischen den Kanälen.</li><li><b>Strömungsführung.</b> Mäander: ein langer Kanal (oder wenige Kreise), gleichmäßige Kühlung, aber höherer Druckverlust. Parallel Z/U: viele kurze Kanäle über Verteiler, geringer Druckverlust; prüfen Sie die Karte zur Strömungsverteilung.</li><li><b>Kanalquerschnitt.</b> Rund, quadratisch oder rechteckig. Kanaltiefe plus Wand der beheizten Seite müssen in die Plattendicke passen.</li><li><b>Kühlmittel.</b> Medium, Eintrittstemperatur und -druck sowie ein fester Durchfluss oder eine Pumpenkennlinie; mit Kennlinie wird der Betriebspunkt automatisch bestimmt.</li><li><b>Wärmeeintrag.</b> Gleichmäßig: Leistung eingeben für die Maximaltemperatur oder eine maximale Oberflächentemperatur für die Leistungsgrenze. Wärmequellen: Bauteile mit Leistung, Grundfläche, TIM und R<sub>jc</sub> anlegen und im Plattenlayout verschieben.</li></ol>
 <h3>Ergebnisse lesen</h3>
 <ul><li>Die Kopfzeile zeigt Leistungsgrenze, Maximaltemperatur oder heißeste Sperrschicht. Warnungen und Hinweise zeigen Auslegungsprobleme.</li><li>Fahren Sie über die 2D-Karte, um lokale Temperaturen abzulesen. Die Bauteiltabelle zeigt Platten-, Gehäuse- und Sperrschichttemperaturen mit Abstand zum Grenzwert.</li><li>Die Balken zeigen, welcher Wärmewiderstand oder Druckverlust dominiert: zuerst den größten verbessern.</li><li><b>Transiente Last</b> zeigt den Temperaturverlauf bei Überlast, Kaltstart oder Pulsen und wie lange eine Last bis zum Grenzwert dauern darf.</li>
 <li><b>Auslegung auf ein Ziel</b> findet den kleinsten Durchfluss, die wenigsten Kanäle, die dünnste Platte oder das wärmste Kühlmittel, das Ihren Grenzwert einhält. Die <b>Parameterstudie</b> zeigt den Einfluss einer Eingabe; der <b>Entwurfsvergleich</b> stellt gespeicherte Varianten nebeneinander.</li>
@@ -504,24 +506,25 @@
 <h3>Typische Werte</h3>
 <ul><li>Kanalgeschwindigkeit bei Wasser/Glykol: 0,5–2 m/s (Aluminium ≲ 2 m/s wegen Erosion).</li><li>Kühlmittelerwärmung: 3–10 K für eine gleichmäßige Temperatur.</li><li>TIM: Wärmeleitpaste ≈ 0,05–0,2 K·cm²/W, Gap-Pads ≈ 1–5 K·cm²/W.</li></ul>
 <h3>Speichern und teilen</h3>
-<p>Ihr Entwurf wird automatisch in diesem Browser gespeichert. <b>Link kopieren</b> erzeugt eine URL mit allen Eingaben, <b>PDF exportieren</b> einen Auslegungsbericht mit den Rechenschritten, <b>Drucken</b> druckt die Seite.</p>
+<p>Ihr Entwurf wird automatisch in diesem Browser gespeichert. <b>Link kopieren</b> erzeugt eine URL mit allen Eingaben, <b>PDF-Bericht</b> einen Auslegungsbericht mit den Rechenschritten, <b>Drucken</b> druckt die Seite.</p>
 <p class="about-meta">Die Ergebnisse sind ingenieurmäßige Abschätzungen für die Vorauslegung (etwa ±15–30 %). Endgültige Auslegungen per CFD oder Versuch validieren.</p><!--/i18n:help--></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../js/units.js?v=50"></script>
-  <script src="../js/i18n.js?v=50"></script>
-  <script src="../js/data.js?v=50"></script>
-  <script src="../js/physics.js?v=50"></script>
-  <script src="../js/physics2d.js?v=50"></script>
-  <script src="../js/steps.js?v=50"></script>
-  <script src="../js/study.js?v=50"></script>
-  <script src="../js/transient.js?v=50"></script>
-  <script src="../js/drawing.js?v=50"></script>
-  <script src="../js/charts.js?v=50"></script>
-  <script src="../js/guide.js?v=50"></script>
-  <script src="../js/report.js?v=50"></script>
-  <script src="../js/app.js?v=50"></script>
+  <script src="../js/units.js?v=51"></script>
+  <script src="../js/i18n.js?v=51"></script>
+  <script src="../js/data.js?v=51"></script>
+  <script src="../js/physics.js?v=51"></script>
+  <script src="../js/physics2d.js?v=51"></script>
+  <script src="../js/steps.js?v=51"></script>
+  <script src="../js/study.js?v=51"></script>
+  <script src="../js/transient.js?v=51"></script>
+  <script src="../js/drawing.js?v=51"></script>
+  <script src="../js/charts.js?v=51"></script>
+  <script src="../js/guide.js?v=51"></script>
+  <script src="../js/report.js?v=51"></script>
+  <script src="../js/app.js?v=51"></script>
+<script src="../js/suite.js?v=51" data-tool="cold"></script>
 </body>
 </html>

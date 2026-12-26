@@ -44,7 +44,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="css/style.css?v=50">
+  <link rel="stylesheet" href="css/style.css?v=51">
+  <link rel="stylesheet" href="css/suite.css?v=51">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('coldplate.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -63,23 +64,23 @@
       <label class="preset">
         <span class="sr-only">Application preset</span>
         <select id="preset" aria-label="Application preset">
-          <option value="">Load application preset…</option>
+          <option value="">Load example…</option>
         </select>
       </label>
       <div class="seg" role="radiogroup" aria-label="Unit system" id="units">
-        <button type="button" role="radio" data-units="SI" aria-checked="true">SI</button>
-        <button type="button" role="radio" data-units="IMP" aria-checked="false">Imperial</button>
+        <button type="button" role="radio" data-units="SI" aria-checked="true">Metric</button>
+        <button type="button" role="radio" data-units="IMP" aria-checked="false">US</button>
       </div>
+      <button data-more type="button" class="btn" id="share" title="Copy a link containing this design">Copy link</button>
+      <button data-more type="button" class="btn btn-primary" id="export-pdf" title="Download a PDF design report">PDF report</button>
+      <button data-more type="button" class="btn" id="print" title="Print this page">Print</button>
+      <button type="button" class="btn" data-dialog="help" title="How to use the calculator">Help</button>
+      <button data-more type="button" class="btn" data-dialog="about" title="About this calculator">About</button>
       <label class="lang">
         <span class="sr-only">Language</span>
         <select id="lang" aria-label="Language"></select>
       </label>
-      <button type="button" class="btn" id="share" title="Copy a link containing this design">Copy link</button>
-      <button type="button" class="btn btn-primary" id="export-pdf" title="Download a PDF design report">Export PDF</button>
-      <button type="button" class="btn" id="print" title="Print this page">Print</button>
-      <button type="button" class="btn" data-dialog="help" title="How to use the calculator">Help</button>
-      <button type="button" class="btn" data-dialog="about" title="About this calculator">About</button>
-      <button type="button" class="btn btn-icon" id="theme" title="Toggle light/dark theme" aria-label="Toggle theme">
+      <button data-more type="button" class="btn btn-icon" id="theme" title="Toggle light/dark theme" aria-label="Toggle theme">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
       </button>
     </div>
@@ -476,17 +477,18 @@
 
   <footer class="site-footer">
     <span>© 2026 E. Tozlu</span>
+    <a href="https://tools.ehcrea.com/" data-suite="tools">More engineering tools</a>
     <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>
-    <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
-    <a href="#help" data-dialog="help">Help</a>
-    <a href="#about" data-dialog="about">About</a>
+    <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener" data-suite="license">MIT License</a>
+    <a href="#help" data-dialog="help" data-suite="help">Help</a>
+    <a href="#about" data-dialog="about" data-suite="about">About</a>
   </footer>
 
   <dialog class="about" id="about" aria-labelledby="about-title">
     <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close">✕</button></form>
     <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Cold Plate Calculator</h2><p>Version 2 · by E. Tozlu</p></div></div>
 <p>A free, browser-based tool for first-pass sizing of liquid- and gas-cooled cold plates for power electronics, batteries and fuel-cell systems. It couples a 2D conduction model of the plate with 1D channel hydraulics, pump matching and manifold flow distribution. All calculations run in your browser.</p>
-<p>Made by E. Tozlu. More engineering tools and projects at <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Made by E. Tozlu. More engineering tools and projects at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Open source under the <a href="https://github.com/ehcrea/cold-plate-calculator/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>; the source code is on <a href="https://github.com/ehcrea/cold-plate-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
 <div class="about-social"><span class="about-social-label">Follow ehcrea.studio</span><a class="social-link" href="https://www.instagram.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/ehcrea.studio" target="_blank" rel="noopener" aria-label="ehcrea.studio on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div><div class="about-support"><p><strong>Enjoying the calculator?</strong> It is free for everyone and I keep adding features in my spare time. If it saved you time on a project or helped you learn, you can support its development on Patreon. Every contribution, big or small, helps me keep building new engineering tools. Thank you!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support me on Patreon</a></div>
 <p class="about-meta">Results are engineering estimates. Validate final designs by CFD or test.</p><!--/i18n:about--></div>
@@ -496,7 +498,7 @@
     <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close">✕</button></form>
     <div data-i18n-html="help"><!--i18n:help--><h2 id="help-title">How to use</h2>
 <p>Work through the inputs on the left from top to bottom; the results on the right update as you type.</p>
-<ol><li><b>Start from an example.</b> Pick an application preset in the toolbar and adapt it. You can switch SI/Imperial units and the language at any time.</li><li><b>Plate.</b> Length, width, thickness and material. Higher conductivity spreads heat better between the channels.</li><li><b>Flow layout.</b> Serpentine: one long channel (or a few circuits), even cooling but higher pressure drop. Parallel Z/U: many short channels fed by headers, low pressure drop; check the flow distribution card.</li><li><b>Channel section.</b> Round, square or rectangular. Channel depth plus the heated-face wall must fit within the plate thickness.</li><li><b>Coolant.</b> Fluid, inlet temperature and pressure, and either a fixed flow rate or a pump curve; with a pump curve the operating point is found automatically.</li><li><b>Heat input.</b> Uniform heat: enter a power to get the peak temperature, or a maximum surface temperature to get the capacity. Heat sources: add components with power, footprint, TIM and R<sub>jc</sub>, and drag them on the plate layout.</li></ol>
+<ol><li><b>Start from an example.</b> Pick an example in the toolbar and adapt it. You can switch metric/US units and the language at any time.</li><li><b>Plate.</b> Length, width, thickness and material. Higher conductivity spreads heat better between the channels.</li><li><b>Flow layout.</b> Serpentine: one long channel (or a few circuits), even cooling but higher pressure drop. Parallel Z/U: many short channels fed by headers, low pressure drop; check the flow distribution card.</li><li><b>Channel section.</b> Round, square or rectangular. Channel depth plus the heated-face wall must fit within the plate thickness.</li><li><b>Coolant.</b> Fluid, inlet temperature and pressure, and either a fixed flow rate or a pump curve; with a pump curve the operating point is found automatically.</li><li><b>Heat input.</b> Uniform heat: enter a power to get the peak temperature, or a maximum surface temperature to get the capacity. Heat sources: add components with power, footprint, TIM and R<sub>jc</sub>, and drag them on the plate layout.</li></ol>
 <h3>Reading the results</h3>
 <ul><li>The headline shows the capacity, peak temperature or hottest junction. Warnings and notes point out design problems.</li><li>Hover over the 2D map to read local temperatures. The component table lists plate, case and junction temperatures with the margin to each limit.</li><li>The breakdown bars show which thermal resistance or pressure loss dominates: improve the largest one first.</li><li><b>Transient load</b> shows how temperatures develop during an overload, a cold start or pulses, and how long a load can last before a limit is reached.</li>
 <li><b>Size for a target</b> finds the lowest flow, fewest channels, thinnest plate or warmest coolant that meets your limit. <b>Parameter sweep</b> shows how one input affects the result; <b>Design comparison</b> puts saved variants side by side.</li>
@@ -504,24 +506,25 @@
 <h3>Typical values</h3>
 <ul><li>Channel velocity for water/glycol: 0.5–2 m/s (aluminium ≲ 2 m/s against erosion).</li><li>Coolant temperature rise: 3–10 K for good temperature uniformity.</li><li>TIM: thermal grease ≈ 0.05–0.2 K·cm²/W, gap pads ≈ 1–5 K·cm²/W.</li></ul>
 <h3>Saving and sharing</h3>
-<p>Your design is saved in this browser automatically. <b>Copy link</b> creates a URL with all inputs, <b>Export PDF</b> writes a design report including the calculation steps, and <b>Print</b> prints the page.</p>
+<p>Your design is saved in this browser automatically. <b>Copy link</b> creates a URL with all inputs, <b>PDF report</b> writes a design report including the calculation steps, and <b>Print</b> prints the page.</p>
 <p class="about-meta">Results are engineering estimates for concept sizing (about ±15–30 %). Validate final designs by CFD or test.</p><!--/i18n:help--></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="js/units.js?v=50"></script>
-  <script src="js/i18n.js?v=50"></script>
-  <script src="js/data.js?v=50"></script>
-  <script src="js/physics.js?v=50"></script>
-  <script src="js/physics2d.js?v=50"></script>
-  <script src="js/steps.js?v=50"></script>
-  <script src="js/study.js?v=50"></script>
-  <script src="js/transient.js?v=50"></script>
-  <script src="js/drawing.js?v=50"></script>
-  <script src="js/charts.js?v=50"></script>
-  <script src="js/guide.js?v=50"></script>
-  <script src="js/report.js?v=50"></script>
-  <script src="js/app.js?v=50"></script>
+  <script src="js/units.js?v=51"></script>
+  <script src="js/i18n.js?v=51"></script>
+  <script src="js/data.js?v=51"></script>
+  <script src="js/physics.js?v=51"></script>
+  <script src="js/physics2d.js?v=51"></script>
+  <script src="js/steps.js?v=51"></script>
+  <script src="js/study.js?v=51"></script>
+  <script src="js/transient.js?v=51"></script>
+  <script src="js/drawing.js?v=51"></script>
+  <script src="js/charts.js?v=51"></script>
+  <script src="js/guide.js?v=51"></script>
+  <script src="js/report.js?v=51"></script>
+  <script src="js/app.js?v=51"></script>
+<script src="js/suite.js?v=51" data-tool="cold"></script>
 </body>
 </html>

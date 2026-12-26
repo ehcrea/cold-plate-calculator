@@ -10,10 +10,11 @@
  *   the cache.
  */
 'use strict';
-const CACHE = "cold-plate-calculator-bf10da06954a";
+const CACHE = "cold-plate-calculator-da932d437e54";
 const PREFIX = "cold-plate-calculator-";
 const FILES = [
   "css/style.css",
+  "css/suite.css",
   "de/",
   "es/",
   "favicon.ico",
@@ -37,6 +38,7 @@ const FILES = [
   "js/report.js",
   "js/steps.js",
   "js/study.js",
+  "js/suite.js",
   "js/transient.js",
   "js/units.js",
   "manifest.webmanifest",
