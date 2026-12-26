@@ -10,7 +10,7 @@
  *   the cache.
  */
 'use strict';
-const CACHE = "cold-plate-calculator-da932d437e54";
+const CACHE = "cold-plate-calculator-69d3f65ea938";
 const PREFIX = "cold-plate-calculator-";
 const FILES = [
   "css/style.css",

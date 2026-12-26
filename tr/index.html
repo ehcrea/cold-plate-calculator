@@ -44,8 +44,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/style.css?v=51">
-  <link rel="stylesheet" href="../css/suite.css?v=51">
+  <link rel="stylesheet" href="../css/style.css?v=52">
+  <link rel="stylesheet" href="../css/suite.css?v=52">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('coldplate.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -103,8 +103,8 @@
   <main class="layout">
     <!-- ================= INPUTS ================= -->
     <form class="inputs" id="form" autocomplete="off" novalidate>
-      <fieldset>
-        <legend><span class="step">1</span>Plaka</legend>
+      <fieldset aria-labelledby="group-1">
+        <div class="fs-title" id="group-1"><span class="step">1</span>Plaka</div>
         <div class="grid3">
           <label>Uzunluk <span class="u" data-unit="length"></span><input type="number" step="any" min="0" data-key="L" data-q="length"></label>
           <label>Genişlik <span class="u" data-unit="length"></span><input type="number" step="any" min="0" data-key="W" data-q="length"></label>
@@ -121,8 +121,8 @@
         <p class="hint" id="material-hint"></p>
       </fieldset>
 
-      <fieldset>
-        <legend><span class="step">2</span>Akış düzeni</legend>
+      <fieldset aria-labelledby="group-2">
+        <div class="fs-title" id="group-2"><span class="step">2</span>Akış düzeni</div>
         <div class="layout-picker" role="radiogroup" aria-label="Kanal düzeni" id="layout-picker">
           <button type="button" role="radio" data-layout="serpentine" aria-checked="true">
             <svg viewBox="0 0 60 36" aria-hidden="true"><path d="M2 6H50a5 5 0 0 1 0 10H10a5 5 0 0 0 0 10H58"/></svg>
@@ -161,8 +161,8 @@
         <p class="hint" id="port-hint"></p>
       </fieldset>
 
-      <fieldset>
-        <legend><span class="step">3</span>Kanal kesiti</legend>
+      <fieldset aria-labelledby="group-3">
+        <div class="fs-title" id="group-3"><span class="step">3</span>Kanal kesiti</div>
         <div class="seg seg-wide" role="radiogroup" aria-label="Kanal şekli" id="shape">
           <button type="button" role="radio" data-shape="round" aria-checked="false">Yuvarlak</button>
           <button type="button" role="radio" data-shape="square" aria-checked="false">Kare</button>
@@ -179,8 +179,8 @@
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend><span class="step">4</span>Soğutucu akışkan</legend>
+      <fieldset aria-labelledby="group-4">
+        <div class="fs-title" id="group-4"><span class="step">4</span>Soğutucu akışkan</div>
         <label>Akışkan
           <select data-key="fluid" id="fluid"></select>
         </label>
@@ -229,8 +229,8 @@
         <p class="hint" id="fluid-hint"></p>
       </fieldset>
 
-      <fieldset>
-        <legend><span class="step">5</span>Isı girişi</legend>
+      <fieldset aria-labelledby="group-5">
+        <div class="fs-title" id="group-5"><span class="step">5</span>Isı girişi</div>
         <label>Isı uygulama şekli
           <select data-key="heatArea">
             <option value="sources">Ayrık ısı kaynakları (bileşenler)</option>
@@ -250,8 +250,8 @@
         </div>
       </fieldset>
 
-      <fieldset data-show="sources">
-        <legend><span class="step">6</span>Isı kaynakları</legend>
+      <fieldset data-show="sources" aria-labelledby="group-6">
+        <div class="fs-title" id="group-6"><span class="step">6</span>Isı kaynakları</div>
         <p class="hint">x, y = her bileşenin merkezi, plakanın sol üst köşesinden ölçülür (veya plaka düzeninde sürükleyin). TIM, bileşen ile plaka arasındaki katmandır: kalınlık, ısıl iletkenlik k ve her iki yüzeyin temas direnci.</p>
         <div id="sources-list"></div>
         <button type="button" class="btn" id="add-source">+ Isı kaynağı ekle</button>
@@ -512,19 +512,19 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../js/units.js?v=51"></script>
-  <script src="../js/i18n.js?v=51"></script>
-  <script src="../js/data.js?v=51"></script>
-  <script src="../js/physics.js?v=51"></script>
-  <script src="../js/physics2d.js?v=51"></script>
-  <script src="../js/steps.js?v=51"></script>
-  <script src="../js/study.js?v=51"></script>
-  <script src="../js/transient.js?v=51"></script>
-  <script src="../js/drawing.js?v=51"></script>
-  <script src="../js/charts.js?v=51"></script>
-  <script src="../js/guide.js?v=51"></script>
-  <script src="../js/report.js?v=51"></script>
-  <script src="../js/app.js?v=51"></script>
-<script src="../js/suite.js?v=51" data-tool="cold"></script>
+  <script src="../js/units.js?v=52"></script>
+  <script src="../js/i18n.js?v=52"></script>
+  <script src="../js/data.js?v=52"></script>
+  <script src="../js/physics.js?v=52"></script>
+  <script src="../js/physics2d.js?v=52"></script>
+  <script src="../js/steps.js?v=52"></script>
+  <script src="../js/study.js?v=52"></script>
+  <script src="../js/transient.js?v=52"></script>
+  <script src="../js/drawing.js?v=52"></script>
+  <script src="../js/charts.js?v=52"></script>
+  <script src="../js/guide.js?v=52"></script>
+  <script src="../js/report.js?v=52"></script>
+  <script src="../js/app.js?v=52"></script>
+<script src="../js/suite.js?v=52" data-tool="cold"></script>
 </body>
 </html>
